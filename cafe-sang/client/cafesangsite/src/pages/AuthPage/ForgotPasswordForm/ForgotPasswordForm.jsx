@@ -82,9 +82,12 @@ function NewPasswordForm({ heading, navigate,phone }) {
 
     setSubmitting(true)
 
+//local
+    {/* 'http://localhost:5500/api/editpassword' */}
+
     try {
       const response = await fetch(
-        'http://localhost:5500/api/editpassword',
+        'https://cafesanglog-yse7.vercel.app/api/editpassword',
         {
           method: 'PUT',
           headers: {
