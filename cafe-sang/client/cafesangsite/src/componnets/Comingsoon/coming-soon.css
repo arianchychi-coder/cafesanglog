@@ -1,0 +1,328 @@
+@font-face {
+  font-family: Vazirmatn;
+  src: url('../assets/vazirmatn-arabic.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0600-06FF,U+0750-077F,U+0870-088E,U+0890-0891,U+0897-08E1,U+08E3-08FF,U+200C-200F,U+2010,U+204F,U+2E41,U+FB50-FDFF,U+FE70-FEFF;
+}
+
+@font-face {
+  font-family: Vazirmatn;
+  src: url('../assets/vazirmatn-latin.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0300-0301,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+.cafe-sang-standalone { margin: 0; }
+
+:root {
+  --color-primary-dark: #2B2320;
+  --color-primary-darker: #1a1512;
+  --color-primary-darkest: #0f0c0a;
+  --color-accent-brick: #C75A3E;
+  --color-accent-brick-light: #E8705A;
+  --color-accent-brick-hover: #b04a2f;
+  --color-gold: #E0A53A;
+  --color-gold-light: #f0c060;
+  --color-gold-hover: #c9922e;
+  --color-cream: #F6F2E9;
+  --color-beige: #E3D3C1;
+  --color-white: #ffffff;
+  --color-text-light: #f0ece6;
+  --color-text-muted: #a89f97;
+  --color-border: rgba(255, 255, 255, 0.08);
+  --color-border-light: rgba(255, 255, 255, 0.15);
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.25);
+  --shadow-lg: 0 8px 40px rgba(0, 0, 0, 0.35);
+  --shadow-glow: 0 0 20px rgba(224, 165, 58, 0.3);
+  --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-normal: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  --navbar-height: 72px;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 20px;
+  --radius-full: 999px;
+}
+
+.coming-soon,
+.coming-soon *,
+.coming-soon *::before,
+.coming-soon *::after {
+  box-sizing: border-box;
+}
+
+.coming-soon {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 55%) minmax(0, 45%);
+  align-items: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  overflow: hidden;
+  background: var(--color-primary-darker);
+  color: var(--color-cream);
+  font: 400 1rem/1.75 Vazirmatn, Tahoma, 'Noto Sans Arabic', Arial, sans-serif;
+}
+
+.coming-soon__scene {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+}
+
+.coming-soon__scene img {
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+  object-position: 47% 62%;
+}
+
+.coming-soon__scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent 41%, #24140a30 53%, #1a110bc7 100%);
+}
+
+.coming-soon::before,
+.coming-soon::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
+  inset-block-start: 0;
+  inline-size: clamp(240px, 29vw, 575px);
+  aspect-ratio: 440 / 245;
+  background: url('../assets/coming-soon/topography.svg') center / contain no-repeat;
+  opacity: .42;
+}
+
+.coming-soon::before {
+  inset-inline-start: 36%;
+  transform: translateY(-26%) rotate(9deg);
+}
+
+.coming-soon::after {
+  inset-inline-start: 0;
+  transform: translate(44%, -28%) rotate(42deg);
+}
+
+.coming-soon__content {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  inline-size: 100%;
+  max-inline-size: 65rem;
+  margin-inline: auto;
+  padding-block: clamp(34px, 7vh, 110px) clamp(72px, 21vh, 320px);
+  padding-inline: clamp(20px, 3.5vw, 84px);
+  text-align: center;
+  animation: coming-soon-in 440ms ease-out both;
+}
+
+.coming-soon__content::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 36%, #23140869, transparent 67%);
+  pointer-events: none;
+}
+
+.coming-soon__logo {
+  position: relative;
+  inline-size: clamp(69px, 6.15vw, 146px);
+  aspect-ratio: 1012 / 1568;
+  overflow: hidden;
+  margin-block-end: clamp(22px, 2.12vw, 42px);
+}
+
+/* The source is square with transparent padding. Frame the visible mark at its natural ratio. */
+.coming-soon__logo img {
+  height: auto;
+}
+
+.coming-soon__title {
+  margin: 0;
+  font-size: clamp(2.4rem, 4.37vw, 6.15rem);
+  line-height: 1.29;
+  font-weight: 900;
+  overflow-wrap: break-word;
+  text-shadow: 0 3px 18px #12090366;
+}
+
+.coming-soon__title em {
+  color: var(--color-accent-brick);
+  font-style: normal;
+}
+
+.coming-soon__divider {
+  inline-size: clamp(71px, 7.8vw, 149px);
+  block-size: clamp(6px, .67vw, 12px);
+  margin-block: clamp(19px, 2.45vw, 47px) clamp(20px, 2.5vw, 48px);
+  border-radius: var(--radius-full);
+  direction: ltr;
+  background:
+    repeating-linear-gradient(-51deg, transparent 0 5px, #26170fc2 5px 7px) right / 42% 100% no-repeat,
+    linear-gradient(90deg, var(--color-accent-brick), var(--color-accent-brick-hover));
+}
+
+.coming-soon__description {
+  max-inline-size: 28em;
+  margin: 0;
+  color: var(--color-text-light);
+  font-size: clamp(1rem, 1.47vw, 1.9rem);
+  line-height: 1.77;
+  text-wrap: balance;
+}
+
+.coming-soon__actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 1.36vw, 28px);
+  inline-size: 100%;
+  max-inline-size: 40em;
+  margin-block-start: clamp(23px, 3.25vw, 65px);
+  font-size: clamp(.9rem, 1.21vw, 1.52rem);
+}
+
+.coming-soon__action {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(7px, .65vw, 15px);
+  min-inline-size: 0;
+  min-block-size: max(48px, 3.9em);
+  padding: 9px clamp(8px, 1.25vw, 24px);
+  border: 1.5px solid transparent;
+  border-radius: var(--radius-full);
+  font: inherit;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--color-cream);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.coming-soon__action svg {
+  flex: none;
+  width: clamp(19px, 2.1vw, 38px);
+  height: clamp(19px, 2.1vw, 38px);
+}
+
+.coming-soon__action--home {
+  background: var(--color-accent-brick-hover);
+  box-shadow: var(--shadow-sm);
+}
+
+.coming-soon__action--back {
+  background: #21130d38;
+  border-color: var(--color-accent-brick);
+}
+
+@media (hover: hover) {
+  .coming-soon__action:hover { transform: translateY(-2px); }
+  .coming-soon__action--home:hover { background: #943b23; }
+  .coming-soon__action--back:hover {
+    background: #6a342759;
+    border-color: var(--color-accent-brick-light);
+  }
+}
+
+.coming-soon__action:active { transform: translateY(1px); }
+
+.coming-soon__action:focus-visible,
+.coming-soon__title:focus-visible {
+  outline: 2px solid var(--color-gold-light);
+  outline-offset: 5px;
+}
+
+@keyframes coming-soon-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@media (min-width: 841px) and (max-height: 650px) {
+  .coming-soon__content { padding-block: 22px 30px; }
+  .coming-soon__logo { inline-size: 62px; margin-block-end: 13px; }
+  .coming-soon__title { font-size: clamp(2.3rem, 4vw, 3.2rem); }
+  .coming-soon__divider { margin-block: 14px; }
+  .coming-soon__actions { margin-block-start: 18px; }
+}
+
+@media (max-width: 840px) {
+  .coming-soon {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(min-content, 1fr);
+    align-items: start;
+    background: radial-gradient(ellipse at 53% 42%, #382319, var(--color-primary-darker) 76%);
+  }
+
+  .coming-soon__scene {
+    position: relative;
+    z-index: auto;
+    block-size: clamp(204px, 45vw, 365px);
+  }
+
+  .coming-soon__scene img { object-position: 50% 64%; }
+  .coming-soon__scene::after {
+    background: linear-gradient(180deg, transparent 78%, #261a15 100%);
+  }
+
+  .coming-soon::before, .coming-soon::after { inset-block-start: clamp(200px, 44vw, 355px); }
+  .coming-soon::before { inset-inline-start: 58%; }
+  .coming-soon::after { opacity: .29; }
+
+  .coming-soon__content {
+    align-self: center;
+    max-inline-size: 43rem;
+    padding-block: clamp(16px, 3vw, 27px) max(28px, env(safe-area-inset-bottom));
+    padding-inline: max(22px, env(safe-area-inset-right)) max(22px, env(safe-area-inset-left));
+  }
+
+  .coming-soon__logo {
+    inline-size: clamp(61px, 9vw, 91px);
+    margin-block-end: clamp(12px, 2.5vw, 21px);
+  }
+
+  .coming-soon__title { font-size: clamp(2.1rem, 6.55vw, 3.6rem); }
+  .coming-soon__divider { margin-block: clamp(14px, 2.8vw, 25px); }
+  .coming-soon__description { font-size: clamp(.94rem, 2.6vw, 1.2rem); }
+  .coming-soon__actions { max-inline-size: 29rem; margin-block-start: clamp(18px, 3.8vw, 30px); }
+}
+
+@media (max-width: 460px) {
+  .coming-soon__actions { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+}
+
+@media (max-width: 385px) {
+  .coming-soon__scene { block-size: clamp(147px, 44vw, 170px); }
+  .coming-soon::before, .coming-soon::after { inset-block-start: clamp(143px, 43vw, 165px); }
+}
+
+@media (max-width: 350px) and (max-height: 620px) {
+  .coming-soon__content { padding-block: 12px 16px; }
+  .coming-soon__logo { inline-size: 51px; margin-block-end: 10px; }
+  .coming-soon__title { font-size: 2rem; }
+  .coming-soon__divider { margin-block: 11px; }
+  .coming-soon__actions { margin-block-start: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .coming-soon__content { animation: none; }
+  .coming-soon__action { transition: none; }
+  .coming-soon__action:hover, .coming-soon__action:active { transform: none; }
+}
